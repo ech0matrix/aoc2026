@@ -139,8 +139,12 @@ data class InclusiveRange<T : Comparable<T>>(
                 || (other.y >= this.x && other.y <= this.y)
     }
 
-    fun merge(other: InclusiveRange<T>): InclusiveRange<T> {
-        check(overlaps(other))
+    fun isAdjacent(other: InclusiveRange<T>,  incrementer: (T, Int) -> T): Boolean {
+        return (incrementer(this.y, 1) == other.x) || (incrementer(other.y, 1) == this.x)
+    }
+
+    fun merge(other: InclusiveRange<T>, incrementer: (T, Int) -> T): InclusiveRange<T> {
+        check(overlaps(other) || isAdjacent(other, incrementer))
         return InclusiveRange(minOf(x, other.x), maxOf(y, other.y))
     }
 
